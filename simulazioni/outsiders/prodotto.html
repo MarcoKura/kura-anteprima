@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prodotto · KURA · simulazione tema Outsiders</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E8%94%B5&display=swap">
+<link rel="stylesheet" href="outsiders.css">
+<link rel="stylesheet" href="pagine.css">
+</head>
+<body>
+<div data-top></div>
+
+<main>
+  <!-- Prodotto principale: info a sinistra, galleria a destra (Main product del tema) -->
+  <section class="wrap pdp">
+    <div class="pdp__info">
+      <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span data-crumb></span></nav>
+      <span class="eyebrow" data-profilo></span>
+      <h1 data-nome></h1>
+      <p class="pdp__price"><span class="tbd" data-prezzo></span> <small>IVA inclusa · <span class="tbd">27,5 cl</span></small></p>
+      <p data-desc></p>
+
+      <fieldset class="pills" data-formati><legend>Formato</legend></fieldset>
+      <fieldset class="pills"><legend>Come vuoi riceverla</legend>
+        <label><input type="radio" name="tipo" value="singolo" checked><span>Una volta</span></label>
+        <label><input type="radio" name="tipo" value="abbonamento"><span>Abbonamento −<span class="tbd" style="padding:0 .2em">15%</span></span></label>
+      </fieldset>
+      <label class="freq" data-freq hidden>Frequenza
+        <select><option>Ogni 2 settimane</option><option selected>Ogni 4 settimane</option></select></label>
+
+      <div class="buy">
+        <div class="qty"><button type="button" data-q="-1" aria-label="Diminuisci">−</button><input type="number" min="1" value="1" data-qty aria-label="Quantità"><button type="button" data-q="1" aria-label="Aumenta">+</button></div>
+        <button class="btn" data-pdp-add data-add>Aggiungi al carrello</button>
+      </div>
+      <p class="stock">■ Consegna in 3–5 giorni dalla partenza · gratis sopra i 59 €</p>
+      <div class="paylist"><span>Carte</span><span>PayPal</span><span>Apple Pay</span></div>
+
+      <div class="acc">
+        <details open><summary>Il gusto</summary><div data-gusto></div></details>
+        <details><summary>Ingredienti e allergeni</summary><div><ul data-ingr></ul><p>Elenco completo: <span class="tbd">da etichetta (Reg. UE 1169/2011)</span><br>Allergeni: <span class="tbd">da inserire</span></p></div></details>
+        <details><summary>Valori nutrizionali</summary><div><p>Per 100 ml — energia, grassi, carboidrati, zuccheri, proteine, sale, alcol: <span class="tbd">da analisi di laboratorio</span></p></div></details>
+        <details><summary>Conservazione</summary><div><p>È viva: tienila in frigo. Una volta aperta, finiscila: come una birra. Scadenza in etichetta.</p></div></details>
+        <details><summary>Spedizione e resi</summary><div><p>Corriere espresso in tutta Italia. Condizioni di recesso per alimenti: <span class="tbd">da verificare</span>.</p></div></details>
+      </div>
+    </div>
+
+    <div class="pdp__gallery">
+      <div class="gal" data-gal tabindex="0" aria-label="Galleria immagini"></div>
+      <div class="gal__ctrl"><button type="button" data-g="-1" aria-label="Immagine precedente">←</button><span data-gi>1 / 4</span><button type="button" data-g="1" aria-label="Immagine successiva">→</button></div>
+    </div>
+  </section>
+
+  <!-- Valori con parole grandi (Image with text del tema) -->
+  <section class="sec values"><div class="wrap values__in">
+    <div class="values__words" aria-hidden="true"><span>Fatta a mano</span><span>Frutta vera</span><span>Due fermentazioni</span></div>
+    <p>Prima il tè, poi la frutta. Le bollicine nascono in bottiglia.</p>
+  </div></section>
+
+  <!-- Personaggio -->
+  <section class="sec char" data-char-bg><div class="wrap char__in">
+    <img data-pers alt="" loading="lazy">
+    <div><span class="eyebrow">Il personaggio</span><h2 data-pers-nome></h2>
+      <p>Ogni gusto ha il suo personaggio, disegnato a mano da <span class="tbd">Daniele [cognome]</span>. <span class="tbd">Breve storia del personaggio, da scrivere.</span></p></div>
+  </div></section>
+
+  <!-- Prova anche (Grid banner del tema) -->
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Gli altri personaggi</span><h2>Prova anche</h2></div><a class="btn" href="shop.html">Tutto lo shop</a></div>
+    <div class="tiles" data-tiles></div>
+  </div></section>
+
+  <!-- Banner (Image banner del tema) -->
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="banner"><img src="../../assets/img/hero-desktop.webp" alt="" loading="lazy">
+      <div class="banner__txt"><span class="eyebrow" style="color:#fff">Kit assaggio</span><h2>Non sai quale scegliere?</h2><p>Prendile tutte e quattro: una bottiglia per personaggio.</p><a class="btn" href="prodotto.html?p=kit-assaggio">Scopri il kit</a></div>
+    </div>
+  </div></section>
+</main>
+
+<div data-foot></div>
+<script src="comune.js"></script>
+<script src="prodotto.js"></script>
+</body>
+</html>
