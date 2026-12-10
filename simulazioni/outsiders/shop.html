@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · KURA · simulazione tema Outsiders</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E8%94%B5&display=swap">
+<link rel="stylesheet" href="outsiders.css">
+<link rel="stylesheet" href="pagine.css">
+</head>
+<body>
+<div data-top></div>
+
+<main>
+  <section class="wrap coll-head">
+    <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a> / <span>Shop</span></nav>
+    <h1>Shop</h1>
+    <div class="coll-tabs" role="tablist" aria-label="Categorie">
+      <button role="tab" aria-selected="true" data-filtro="tutti">Tutti</button>
+      <button role="tab" aria-selected="false" data-filtro="gusti">Gusti</button>
+      <button role="tab" aria-selected="false" data-filtro="box">Box e kit</button>
+      <button role="tab" aria-selected="false" data-filtro="abbonamento">Abbonamento</button>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="toolbar">
+      <span class="toolbar__count" data-n>5 prodotti</span>
+      <label class="toolbar__sort">Ordina per
+        <select data-ordina>
+          <option value="consigliati">In evidenza</option>
+          <option value="prezzo-asc">Prezzo, dal più basso</option>
+          <option value="prezzo-desc">Prezzo, dal più alto</option>
+          <option value="nome">Nome, A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="pgrid pgrid--shop" data-grid></div>
+    <p class="empty" data-vuoto hidden>Nessun prodotto in questa categoria.</p>
+  </section>
+
+  <!-- Card abbonamento dentro la griglia (generata da shop.js) e testo finale (Rich text del tema) -->
+  <section class="sec"><div class="wrap rich">
+    <span class="eyebrow">Fatta a mano a San Benedetto del Tronto</span>
+    <h2>Kombucha da brewer, un lotto alla volta</h2>
+    <p>Doppia fermentazione, frutta vera e luppolo in dry-hopping. Spedizione in tutta Italia, gratuita sopra i 59 €.</p>
+  </div></section>
+
+  <section class="deal" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>Kuratevi ✦ Kit assaggio ✦ Abbonamento −15% ✦</span><span>Kuratevi ✦ Kit assaggio ✦ Abbonamento −15% ✦</span></div></div></section>
+</main>
+
+<div data-foot></div>
+<script src="comune.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

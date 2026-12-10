@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confronto versioni · KURA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<style>
+  :root { --ink: #141414; --paper: #f6f2ea; --line: #ddd5c6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--paper); color: var(--ink); }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header img { height: 30px; }
+  header h1 { font-size: 1rem; margin: 0; }
+  .pages { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .pages button { border: 1.5px solid var(--ink); background: #fff; border-radius: 99px; padding: .4rem .9rem; font: 600 .85rem inherit; cursor: pointer; }
+  .pages button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; height: calc(100vh - var(--head, 62px)); }
+  .col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .col h2 { font-size: .95rem; margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+  .col h2 a { font-weight: 500; font-size: .85rem; }
+  .frame { flex: 1; min-height: 0; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+  @media (max-width: 700px) { .col h2 { font-size: .75rem; } .col h2 a { font-size: .7rem; } .pages { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo/kura-contorno.svg" alt="KURA">
+  <h1>Confronto tra le due versioni del sito</h1>
+  <div class="pages" role="group" aria-label="Pagina da confrontare">
+    <button aria-pressed="true" data-a="index.html" data-b="simulazioni/outsiders/index.html">Home</button>
+    <button aria-pressed="false" data-a="shop.html" data-b="simulazioni/outsiders/shop.html">Shop</button>
+    <button aria-pressed="false" data-a="prodotti/kombucha-mango-lime.html" data-b="simulazioni/outsiders/prodotto.html?p=mango-peperoncino">Scheda prodotto</button>
+  </div>
+</header>
+<div class="cols">
+  <section class="col"><h2>A · Tema su misura <a data-open-a href="index.html" target="_blank" rel="noopener">Schermo intero ↗</a></h2><div class="frame"><iframe data-a title="Versione A, prototipo su misura" src="index.html"></iframe></div></section>
+  <section class="col"><h2>B · Tema Outsiders <a data-open-b href="simulazioni/outsiders/index.html" target="_blank" rel="noopener">Schermo intero ↗</a></h2><div class="frame"><iframe data-b title="Versione B, tema Outsiders" src="simulazioni/outsiders/index.html"></iframe></div></section>
+</div>
+<script>
+  const LARGHEZZA = 1280; /* larghezza "da computer" a cui viene disegnata ogni versione */
+  function adatta() {
+    document.documentElement.style.setProperty("--head", document.querySelector("header").offsetHeight + "px");
+    document.querySelectorAll(".frame").forEach((f) => {
+      const k = f.clientWidth / LARGHEZZA, i = f.querySelector("iframe");
+      i.style.width = LARGHEZZA + "px";
+      i.style.height = f.clientHeight / k + "px";
+      i.style.transform = "scale(" + k + ")";
+    });
+  }
+  addEventListener("resize", adatta);
+  adatta();
+  /* la colonna è più alta di uno schermo vero: qui la home "a tutto schermo" usa l'altezza di un computer da 1280x800 */
+  document.querySelectorAll("iframe").forEach((i) => i.addEventListener("load", () => {
+    const d = i.contentDocument;
+    d.querySelectorAll(".hero source").forEach((s) => s.remove());
+    d.head.insertAdjacentHTML("beforeend", "<style>.hero:has(picture) { height: 688px !important; min-height: 0 !important; }</style>");
+  }));
+  document.querySelectorAll(".pages button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".pages button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    document.querySelector("iframe[data-a]").src = b.dataset.a; document.querySelector("[data-open-a]").href = b.dataset.a;
+    document.querySelector("iframe[data-b]").src = b.dataset.b; document.querySelector("[data-open-b]").href = b.dataset.b;
+  }));
+</script>
+</body>
+</html>

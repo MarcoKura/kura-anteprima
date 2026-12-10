@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KURA · simulazione tema Outsiders</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E8%94%B5&display=swap">
+<link rel="stylesheet" href="outsiders.css">
+</head>
+<body>
+
+<div data-top></div>
+
+<main>
+<!-- 1. Hero: carosello con titolone dietro (Flickity carousel del tema) -->
+<section class="hero" aria-roledescription="carosello">
+  <h1 class="hero__title" data-title>Kuratevi.</h1>
+  <div class="hero__stage" data-stage></div>
+  <div class="hero__nav"><button type="button" data-prev aria-label="Precedente">←</button><button type="button" data-next aria-label="Successivo">→</button></div>
+  <p class="hero__sub" data-sub>Kombucha artigianale a doppia fermentazione. Quattro gusti, quattro personaggi.</p>
+  <a class="arrow-link" href="shop.html">Scopri i gusti</a>
+</section>
+
+<!-- 2. Gusti: righe immagine + testo (Scrolling collage del tema) -->
+<section class="sec" id="gusti"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">La linea</span><h2>Scegli il tuo personaggio</h2></div><a class="btn" href="#shop">Vedi tutti</a></div>
+  <div class="rows" data-rows></div>
+</div></section>
+
+<!-- 3. Full-bleed con marquee (Multi slider del tema) -->
+<section class="bleed">
+  <img src="../../assets/img/hero-desktop.webp" alt="" loading="lazy">
+  <div class="marquee" aria-hidden="true"><div class="marquee__in"><span>Kuratevi ✦ Doppia fermentazione ✦</span><span>Kuratevi ✦ Doppia fermentazione ✦</span></div></div>
+  <div class="bleed__box"><img src="../../assets/img/hero-desktop.webp" alt="I quattro personaggi KURA sul tavolo con la frutta" loading="lazy"></div>
+  <p>Quattro personaggi, un unico mondo: la città di notte, le montagne, la biblioteca, le nuvole piene di pecore.</p>
+  <a class="arrow-link" href="#storia">Il mondo KURA</a>
+</section>
+
+<!-- 4. Griglia prodotti (Popular products del tema) -->
+<section class="sec" id="shop"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Nuova linea</span><h2>Kombucha KURA</h2></div><a class="btn" href="shop.html">Vai allo shop</a></div>
+  <div class="pgrid" data-grid></div>
+</div></section>
+
+<!-- 5. Dichiarazione con personaggi fluttuanti (Scroll showcase del tema) -->
+<section class="statement">
+  <img class="float" src="../../assets/personaggi/personaggio-luppolo-pompelmo.png" alt="">
+  <img class="float" src="../../assets/personaggi/personaggio-mango-peperoncino.png" alt="">
+  <img class="float" src="../../assets/personaggi/personaggio-zenzero-bergamotto.png" alt="">
+  <img class="float" src="../../assets/personaggi/personaggio-guava-passion-fruit.png" alt="">
+  <h2>Niente zucchero aggiunto in seconda fermentazione</h2>
+  <p>Le bollicine arrivano dalla frutta vera. Tè nero Assam e verde Sencha biologici, luppolo in dry-hopping, zenzero fresco.</p>
+  <a class="arrow-link" href="../../come-la-facciamo.html">Come la facciamo</a>
+</section>
+
+<!-- 6. Offerta con marquee + prodotto in evidenza (Countdown + Featured product del tema) -->
+<section class="deal" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>Kit assaggio ✦ 4 gusti ✦ 1 per personaggio ✦</span><span>Kit assaggio ✦ 4 gusti ✦ 1 per personaggio ✦</span></div></div></section>
+<section class="sec"><div class="wrap featured">
+  <div class="featured__img"><img src="../../assets/img/hero-desktop.webp" alt="Kit assaggio KURA" loading="lazy"></div>
+  <div>
+    <span class="eyebrow">Prodotto in evidenza</span>
+    <h2>Kit assaggio · 4 gusti</h2>
+    <p class="price"><span class="tbd">15,90 €</span></p>
+    <p>Non sai quale scegliere? Prendile tutte. Una bottiglia per ogni personaggio: assaggi, voti, scegli la tua. Poi passi al box da 6 o all'abbonamento.</p>
+    <button class="btn btn--block" data-add="Kit assaggio">Aggiungi al carrello</button>
+    <a class="arrow-link" href="prodotto.html?p=kit-assaggio" style="display:inline-block;margin-top:14px">Dettagli del kit</a>
+  </div>
+</div></section>
+
+<!-- 7. Storia a schede (Tabs del tema) -->
+<section class="sec" id="storia" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">La nostra storia</span><h2>Per chi si prende cura di sé, senza prendersi troppo sul serio</h2></div><a class="btn" href="../../chi-siamo.html">Chi siamo</a></div>
+  <div class="tabs__btns" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="nome">Il nome</button>
+    <button role="tab" aria-selected="false" data-tab="metodo">Il metodo</button>
+    <button role="tab" aria-selected="false" data-tab="territorio">Il territorio</button>
+  </div>
+  <div class="tabs__panel" data-panel="nome"><div class="kanji" aria-hidden="true">蔵</div><p>In giapponese <em>kura</em> è la cantina, il luogo dove si fa fermentare. In italiano suona come «cura»: Kurati, Kuratevi. Ce ne occupiamo noi, con un sorriso.</p></div>
+  <div class="tabs__panel" data-panel="metodo" hidden><img src="../../assets/bottiglie/bottiglia-zenzero-bergamotto.webp" alt="" loading="lazy"><p>Prima il tè, poi la frutta. Le bollicine nascono in bottiglia. Due fermentazioni, sei passaggi, nessuna scorciatoia: la facciamo a piccoli lotti ad Acquaviva Picena, nelle Marche, e misuriamo il pH a ogni lotto.</p></div>
+  <div class="tabs__panel" data-panel="territorio" hidden><img src="../../assets/img/etichetta-mango-peperoncino.webp" alt="" loading="lazy" style="max-height:420px;width:auto;margin:auto"><p>Nasciamo a San Benedetto del Tronto, tra Marche e Abruzzo. Laboratorio: <span class="tbd">da definire</span>.</p></div>
+</div></section>
+
+<!-- 8. Banner (Image banner del tema) -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="banner"><img src="../../assets/sfondi/sfondo-b.webp" alt="" loading="lazy">
+    <div class="banner__txt"><span class="eyebrow" style="color:#fff">Abbonamento</span><h2>Mai più frigo vuoto</h2><p>Ogni 2 o 4 settimane, <span class="tbd">−15%</span> su ogni consegna. Cambi gusti, salti o disdici quando vuoi.</p><a class="btn" href="../../shop.html">Crea il tuo abbonamento</a></div>
+  </div>
+</div></section>
+
+<!-- 9. Journal (Featured blogs del tema) -->
+<section class="sec" id="journal" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Journal</span><h2>Dal laboratorio</h2></div><a class="btn" href="../../journal/index.html">Tutti gli articoli</a></div>
+  <div class="blog">
+    <a class="post" href="../../journal/cos-e-la-kombucha.html"><div class="post__img" style="background:#ece0f8"><img src="../../assets/personaggi/personaggio-guava-passion-fruit.png" alt=""></div><small>Di Marco Romandini · Guide</small><h3>Cos'è la kombucha (spiegata semplice)</h3></a>
+    <a class="post" href="../../journal/la-kombucha-contiene-alcol.html"><div class="post__img" style="background:#dcf0f5"><img src="../../assets/personaggi/personaggio-luppolo-pompelmo.png" alt=""></div><small>Di Marco Romandini · Guide</small><h3>La kombucha contiene alcol?</h3></a>
+  </div>
+</div></section>
+</main>
+
+<div data-foot></div>
+
+<script src="comune.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
